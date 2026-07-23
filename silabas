@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite - Nosso Chá de Panela</title>
+  <style>
+    /* Estilos Gerais & Paleta de Cores */
+    :root {
+      --cor-preto: #1a1a1a;
+      --cor-cinza-escuro: #333333;
+      --cor-cinza-claro: #f4f4f5;
+      --cor-branco: #ffffff;
+      --cor-madeira: #8b5a2b;
+      --cor-madeira-hover: #6f4520;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--cor-cinza-claro);
+      color: var(--cor-preto);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 10px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: var(--cor-branco);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+    }
+
+    .header {
+      background-color: var(--cor-preto);
+      color: var(--cor-branco);
+      text-align: center;
+      padding: 30px 20px;
+      border-bottom: 5px solid var(--cor-madeira);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    .section {
+      padding: 25px 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Informações Básicas */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .info-card {
+      background: var(--cor-cinza-claro);
+      padding: 12px 5px;
+      border-radius: 8px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--cor-madeira);
+      font-size: 0.9rem;
+    }
+
+    /* Recado Especial */
+    .recado {
+      font-style: italic;
+      text-align: center;
+      color: var(--cor-cinza-escuro);
+      line-height: 1.5;
+      background: #fafafa;
+      padding: 15px;
+      border-left: 4px solid var(--cor-madeira);
+      border-radius: 4px;
+    }
+
+    /* Demonstração / Paleta */
+    .paleta-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .cor-box {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .cor-preto { background-color: #1a1a1a; }
+    .cor-cinza { background-color: #808080; }
+    .cor-branco { background-color: #ffffff; border: 1px solid #ccc; }
+    .cor-madeira { background-color: #8b5a2b; }
+
+    /* Botão Enxoval */
+    .btn-enxoval {
+      display: block;
+      width: 100%;
+      background-color: var(--cor-madeira);
+      color: var(--cor-branco);
+      text-align: center;
+      padding: 15px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      transition: background 0.3rem;
+      box-shadow: 0 4px 10px rgba(139, 90, 43, 0.3);
+    }
+
+    .btn-enxoval:hover {
+      background-color: var(--cor-madeira-hover);
+    }
+
+    /* FAQ / Lista */
+    .faq-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--cor-preto);
+      border-bottom: 2px solid var(--cor-madeira);
+      display: inline-block;
+      padding-bottom: 3px;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+    }
+
+    .faq-item h4 {
+      font-size: 0.95rem;
+      color: var(--cor-cinza-escuro);
+    }
+
+    .faq-item p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 3px;
+    }
+
+    /* Formulário */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: var(--cor-cinza-escuro);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--cor-preto);
+      color: var(--cor-branco);
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--cor-cinza-escuro);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="header">
+      <h1>Nosso Chá de Panela</h1>
+      <p>Venha comemorar com a gente!</p>
+    </div>
+
+    <div class="section">
+      <div class="info-grid">
+        <div class="info-card">
+          <strong>DATA</strong>
+          <span>15/11/2026</span>
+        </div>
+        <div class="info-card">
+          <strong>HORÁRIO</strong>
+          <span>16:00h</span>
+        </div>
+        <div class="info-card">
+          <strong>LOCAL</strong>
+          <span>Salão de Festas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="recado">
+        "Estamos montando nosso cantinho e o maior presente é ter você conosco nesse momento tão especial!"
+      </div>
+    </div>
+
+    <div class="section" style="text-align: center;">
+      <p style="font-size: 0.9rem; font-weight: bold; color: var(--cor-cinza-escuro);">
+        Nossa Paleta de Cores da Cozinha:
+      </p>
+      <div class="paleta-container">
+        <div class="cor-box cor-preto" title="Preto"></div>
+        <div class="cor-box cor-cinza" title="Cinza"></div>
+        <div class="cor-box cor-branco" title="Branco"></div>
+        <div class="cor-box cor-madeira" title="Madeira"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <a href="#link-da-sua-lista" target="_blank" class="btn-enxoval">
+        🎁 Acessar Lista de Enxoval
+      </a>
+    </div>
+
+    <div class="section">
+      <p style="font-style: italic; font-size: 0.85rem; color: #555; margin-bottom: 20px; text-align: center;">
+        Preparamos tudo com muito carinho para facilitar na hora de escolher seu presente!
+      </p>
+
+      <h3 class="faq-title">Dúvidas Frequentes</h3>
+
+      <div class="faq-item">
+        <h4>Como funciona a escolha dos presentes?</h4>
+        <p>Você pode clicar no botão acima para ver a lista de itens desejados ou escolher algo nas cores da nossa paleta.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Onde posso entregar o presente?</h4>
+        <p>Pode levar no dia do chá de panela ou enviar diretamente para o nosso endereço.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 class="faq-title" style="margin-bottom: 15px;">Confirme sua Presença</h3>
+      
+      <form onsubmit="alert('Presença confirmada com sucesso!'); return false;">
+        <div class="form-group">
+          <label for="nome">Digite seu nome completo:</label>
+          <input type="text" id="nome" placeholder="Seu nome aqui..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="acompanhantes">Vai levar acompanhantes?</label>
+          <select id="acompanhantes">
+            <option value="0">Não, vou sozinho(a)</option>
+            <option value="1">Sim (+1 pessoa)</option>
+            <option value="2">Sim (+2 pessoas)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Confirmar Presença</button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
